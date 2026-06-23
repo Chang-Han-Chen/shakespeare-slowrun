@@ -185,6 +185,10 @@ Authoring box was **CPU-only, 4 cores** (no GPU). All correctness checks passed:
   reuses rollouts for N steps to amortize; `N=1` is purest on-policy.
 - **Run naming feeds `plots.py`:** keep `sweep_<sched>_wd<wd>_ep<E>`, `lr_<lr>`,
   `ens_m<seed>`, `distill_off`, `distill_on`.
+- **Git lock files:** the initial commit was made on a macOS-mounted FS that would
+  not let git delete its temp `.git/*.lock` files. The commit is valid (`git log`
+  works). On the VM's native disk these are removable — if git ever reports a lock,
+  run `rm -f .git/index.lock .git/HEAD.lock`, or just copy the working tree.
 
 ## Possible extensions
 
